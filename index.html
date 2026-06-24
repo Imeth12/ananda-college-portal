@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ananda College Colombo 10 School Management Portal">
+    <title>Ananda College School Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#dashboard" class="logo">
+                <img src="ananda-logo.png" alt="Ananda College crest">
+                <div>
+                    <strong>Ananda College</strong>
+                    <small>Colombo 10</small>
+                </div>
+            </a>
+
+            <button
+                class="menu-button"
+                id="menu-button"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav class="navigation" id="navigation" aria-label="Main navigation">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#announcements">Announcements</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#teachers">Teachers</a>
+                <a href="#events">Events</a>
+                <a href="#registration">Registration</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="dashboard" id="dashboard">
+            <div class="container">
+                <div class="welcome-card">
+                    <div>
+                        <p class="section-label">School Management Portal</p>
+                        <h1>Welcome to Ananda College</h1>
+                        <p id="current-date"></p>
+                        <p>
+                            Access announcements, class schedules, teacher
+                            information and student registration from one place.
+                        </p>
+                        <a href="#registration" class="button primary-button">
+                            Student Registration
+                        </a>
+                    </div>
+
+                    <img src="ananda-logo.png" alt="Ananda College official crest">
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>👨‍🎓</span>
+                        <div>
+                            <strong>4,500+</strong>
+                            <p>Students</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>👩‍🏫</span>
+                        <div>
+                            <strong>180+</strong>
+                            <p>Teachers</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>🏫</span>
+                        <div>
+                            <strong>60</strong>
+                            <p>Classes</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>📅</span>
+                        <div>
+                            <strong>4</strong>
+                            <p>Upcoming Events</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel">
+                        <h2>Recent Announcements</h2>
+                        <div class="dashboard-item">
+                            <strong>Mid-Term Examination</strong>
+                            <span>12 July 2026</span>
+                        </div>
+                        <div class="dashboard-item">
+                            <strong>Annual Sports Meet</strong>
+                            <span>20 July 2026</span>
+                        </div>
+                        <div class="dashboard-item">
+                            <strong>Parent-Teacher Meeting</strong>
+                            <span>28 July 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <h2>Today's Classes</h2>
+                        <div class="dashboard-item">
+                            <strong>Mathematics</strong>
+                            <span>8:00 AM · Grade 10</span>
+                        </div>
+                        <div class="dashboard-item">
+                            <strong>Science</strong>
+                            <span>10:00 AM · Grade 10</span>
+                        </div>
+                        <div class="dashboard-item">
+                            <strong>English</strong>
+                            <span>1:00 PM · Grade 10</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel">
+                        <h2>Attendance Overview</h2>
+                        <div class="progress-title">
+                            <span>Overall Attendance</span>
+                            <strong>92%</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <span data-width="92"></span>
+                        </div>
+                        <div class="attendance-list">
+                            <span>Present: 92%</span>
+                            <span>Absent: 4%</span>
+                            <span>Late: 2%</span>
+                            <span>Excused: 2%</span>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <h2>Academic Progress</h2>
+
+                        <div class="subject-progress">
+                            <div><span>Mathematics</span><strong>88%</strong></div>
+                            <div class="progress-bar"><span data-width="88"></span></div>
+                        </div>
+
+                        <div class="subject-progress">
+                            <div><span>Science</span><strong>82%</strong></div>
+                            <div class="progress-bar"><span data-width="82"></span></div>
+                        </div>
+
+                        <div class="subject-progress">
+                            <div><span>English</span><strong>90%</strong></div>
+                            <div class="progress-bar"><span data-width="90"></span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="announcements">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">Latest Updates</p>
+                    <h2>School Announcements</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <label for="announcement-filter">Category</label>
+                    <select id="announcement-filter">
+                        <option value="all">All Categories</option>
+                        <option value="academic">Academic</option>
+                        <option value="sports">Sports</option>
+                        <option value="events">Events</option>
+                        <option value="examination">Examination</option>
+                        <option value="general">General Notice</option>
+                    </select>
+                </div>
+
+                <div class="announcement-grid">
+                    <article class="announcement-card important" data-category="examination">
+                        <div class="card-top">
+                            <span class="category">Examination</span>
+                            <span class="priority">Important</span>
+                        </div>
+                        <h3>Mid-Term Examination Timetable</h3>
+                        <time datetime="2026-07-12">12 July 2026</time>
+                        <p>The timetable for the second-term examination is now available.</p>
+                        <button class="text-button" type="button">Read More</button>
+                    </article>
+
+                    <article class="announcement-card" data-category="sports">
+                        <div class="card-top">
+                            <span class="category">Sports</span>
+                            <span class="priority normal">Normal</span>
+                        </div>
+                        <h3>Annual Sports Meet</h3>
+                        <time datetime="2026-07-20">20 July 2026</time>
+                        <p>Students should submit house event applications before 10 July.</p>
+                        <button class="text-button" type="button">Read More</button>
+                    </article>
+
+                    <article class="announcement-card" data-category="academic">
+                        <div class="card-top">
+                            <span class="category">Academic</span>
+                            <span class="priority normal">Normal</span>
+                        </div>
+                        <h3>Science Project Submission</h3>
+                        <time datetime="2026-07-18">18 July 2026</time>
+                        <p>Grade 10 science projects must be submitted to the laboratory.</p>
+                        <button class="text-button" type="button">Read More</button>
+                    </article>
+
+                    <article class="announcement-card" data-category="events">
+                        <div class="card-top">
+                            <span class="category">Events</span>
+                            <span class="priority normal">Normal</span>
+                        </div>
+                        <h3>School Concert Auditions</h3>
+                        <time datetime="2026-07-25">25 July 2026</time>
+                        <p>Music and drama auditions will be held in the main hall.</p>
+                        <button class="text-button" type="button">Read More</button>
+                    </article>
+
+                    <article class="announcement-card" data-category="general">
+                        <div class="card-top">
+                            <span class="category">General Notice</span>
+                            <span class="priority normal">Normal</span>
+                        </div>
+                        <h3>Library Opening Hours</h3>
+                        <time datetime="2026-07-01">1 July 2026</time>
+                        <p>The school library will remain open until 4:00 PM on weekdays.</p>
+                        <button class="text-button" type="button">Read More</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section light-section" id="schedule">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">Weekly Timetable</p>
+                    <h2>Class Schedule</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <label for="day-filter">Day</label>
+                    <select id="day-filter">
+                        <option value="all">All Days</option>
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                        <option value="friday">Friday</option>
+                    </select>
+
+                    <label for="grade-filter">Grade</label>
+                    <select id="grade-filter">
+                        <option value="all">All Grades</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Classroom</th>
+                                <th>Teacher</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="schedule-row" data-day="monday" data-grade="10">
+                                <td data-label="Subject">Mathematics</td>
+                                <td data-label="Day">Monday</td>
+                                <td data-label="Time">8:00–9:00 AM</td>
+                                <td data-label="Classroom">10-A</td>
+                                <td data-label="Teacher">Mrs M.M.W.Sureni Perera</td>
+                                <td data-label="Grade">10</td>
+                            </tr>
+                            <tr class="schedule-row" data-day="monday" data-grade="9">
+                                <td data-label="Subject">Science</td>
+                                <td data-label="Day">Monday</td>
+                                <td data-label="Time">9:00–10:00 AM</td>
+                                <td data-label="Classroom">Science Lab</td>
+                                <td data-label="Teacher">Mr Ranjith Nanayakkara</td>
+                                <td data-label="Grade">9</td>
+                            </tr>
+                            <tr class="schedule-row" data-day="tuesday" data-grade="11">
+                                <td data-label="Subject">English</td>
+                                <td data-label="Day">Tuesday</td>
+                                <td data-label="Time">8:00–9:00 AM</td>
+                                <td data-label="Classroom">11-B</td>
+                                <td data-label="Teacher">Mrs L.K.Tanya Lankathilake</td>
+                                <td data-label="Grade">11</td>
+                            </tr>
+                            <tr class="schedule-row" data-day="wednesday" data-grade="10">
+                                <td data-label="Subject">History</td>
+                                <td data-label="Day">Wednesday</td>
+                                <td data-label="Time">10:00–11:00 AM</td>
+                                <td data-label="Classroom">10-A</td>
+                                <td data-label="Teacher">Ms J.D.Ayeshmi Hasanathika</td>
+                                <td data-label="Grade">10</td>
+                            </tr>
+                            <tr class="schedule-row" data-day="thursday" data-grade="11">
+                                <td data-label="Subject">Information Technology</td>
+                                <td data-label="Day">Thursday</td>
+                                <td data-label="Time">11:00 AM–12:00 PM</td>
+                                <td data-label="Classroom">Computer Lab</td>
+                                <td data-label="Teacher">Mrs Dulani Sumanadasa / SM(TT)</td>
+                                <td data-label="Grade">11</td>
+                            </tr>
+                            <tr class="schedule-row" data-day="friday" data-grade="9">
+                                <td data-label="Subject">Physical Education (PTS)</td>
+                                <td data-label="Day">Friday</td>
+                                <td data-label="Time">1:00–2:00 PM</td>
+                                <td data-label="Classroom">School Ground</td>
+                                <td data-label="Teacher">Mrs L.W.Malka Prasadika</td>
+                                <td data-label="Grade">9</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="empty-message" id="schedule-empty" hidden>No matching classes found.</p>
+            </div>
+        </section>
+
+        <section class="section" id="teachers">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">Our Staff</p>
+                    <h2>Teacher Profiles</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <label for="teacher-search">Search teacher</label>
+                    <input
+                        type="search"
+                        id="teacher-search"
+                        placeholder="Search by name or subject"
+                    >
+                </div>
+
+                <div class="teacher-grid">
+
+                    <article class="teacher-card" data-search="rev marassana dammananda thero buddhism">
+                        <div class="teacher-avatar">MD</div>
+                        <h3>Rev Marassana Dammananda Thero</h3>
+                        <p class="teacher-subject">Buddhism</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="rev sobhitha thero pali / sanskrit">
+                        <div class="teacher-avatar">ST</div>
+                        <h3>Rev Sobhitha Thero</h3>
+                        <p class="teacher-subject">Pali / Sanskrit</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="ms l.k.welagedara sinhala">
+                        <div class="teacher-avatar">LW</div>
+                        <h3>Ms L.K.Welagedara</h3>
+                        <p class="teacher-subject">Sinhala</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs m.m.w.sureni perera mathematics">
+                        <div class="teacher-avatar">SP</div>
+                        <h3>Mrs M.M.W.Sureni Perera</h3>
+                        <p class="teacher-subject">Mathematics</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs l.k.tanya lankathilake english">
+                        <div class="teacher-avatar">TL</div>
+                        <h3>Mrs L.K.Tanya Lankathilake</h3>
+                        <p class="teacher-subject">English</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mr ranjith nanayakkara science">
+                        <div class="teacher-avatar">RN</div>
+                        <h3>Mr Ranjith Nanayakkara</h3>
+                        <p class="teacher-subject">Science</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="ms j.d.ayeshmi hasanathika history">
+                        <div class="teacher-avatar">AH</div>
+                        <h3>Ms J.D.Ayeshmi Hasanathika</h3>
+                        <p class="teacher-subject">History</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs madubhashini weerawansha civic">
+                        <div class="teacher-avatar">MW</div>
+                        <h3>Mrs Madubhashini Weerawansha</h3>
+                        <p class="teacher-subject">Civic</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs sandya madagammana geography">
+                        <div class="teacher-avatar">SM</div>
+                        <h3>Mrs Sandya Madagammana</h3>
+                        <p class="teacher-subject">Geography</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs p.h.n.n.thilakaratne health">
+                        <div class="teacher-avatar">PT</div>
+                        <h3>Mrs P.H.N.N.Thilakaratne</h3>
+                        <p class="teacher-subject">Health</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs l.w.malka prasadika pts">
+                        <div class="teacher-avatar">MP</div>
+                        <h3>Mrs L.W.Malka Prasadika</h3>
+                        <p class="teacher-subject">PTS</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs dulani sumanadasa / sm(tt) ict">
+                        <div class="teacher-avatar">DS</div>
+                        <h3>Mrs Dulani Sumanadasa / SM(TT)</h3>
+                        <p class="teacher-subject">ICT</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mr sisira wijayaratne tamil">
+                        <div class="teacher-avatar">SW</div>
+                        <h3>Mr Sisira Wijayaratne</h3>
+                        <p class="teacher-subject">Tamil</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mr janaka deshapriya art">
+                        <div class="teacher-avatar">JD</div>
+                        <h3>Mr Janaka Deshapriya</h3>
+                        <p class="teacher-subject">Art</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs h.d.chamini ariyapala western music">
+                        <div class="teacher-avatar">CA</div>
+                        <h3>Mrs H.D.Chamini Ariyapala</h3>
+                        <p class="teacher-subject">Western Music</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs dilani rathnayake japanese">
+                        <div class="teacher-avatar">DR</div>
+                        <h3>Mrs Dilani Rathnayake</h3>
+                        <p class="teacher-subject">Japanese</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="ms amandi palipana chinese">
+                        <div class="teacher-avatar">AP</div>
+                        <h3>Ms Amandi Palipana</h3>
+                        <p class="teacher-subject">Chinese</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs shamali de costa french">
+                        <div class="teacher-avatar">SC</div>
+                        <h3>Mrs Shamali De Costa</h3>
+                        <p class="teacher-subject">French</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mr h.p.v.l.gunawardane german">
+                        <div class="teacher-avatar">HG</div>
+                        <h3>Mr H.P.V.L.Gunawardane</h3>
+                        <p class="teacher-subject">German</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                    <article class="teacher-card" data-search="mrs amilani jayasekara korean">
+                        <div class="teacher-avatar">AJ</div>
+                        <h3>Mrs Amilani Jayasekara</h3>
+                        <p class="teacher-subject">Korean</p>
+                        <p>Subject teacher at Ananda College, Colombo 10.</p>
+                        <a href="#contact">Contact School</a>
+                    </article>
+                </div>
+
+                <p class="empty-message" id="teacher-empty" hidden>No matching teachers found.</p>
+            </div>
+        </section>
+
+        <section class="section light-section" id="events">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">School Calendar</p>
+                    <h2>Upcoming Events</h2>
+                </div>
+
+                <div class="event-grid">
+                    <article class="event-card">
+                        <span class="event-date"><b>20</b>JUL</span>
+                        <div>
+                            <p class="event-category">Sports</p>
+                            <h3>Annual Sports Meet</h3>
+                            <p>8:00 AM · School Ground</p>
+                            <button class="event-button" type="button" data-event="sports">View Details</button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <span class="event-date"><b>05</b>AUG</span>
+                        <div>
+                            <p class="event-category">Academic</p>
+                            <h3>Science Exhibition</h3>
+                            <p>9:00 AM · Main Hall</p>
+                            <button class="event-button" type="button" data-event="science">View Details</button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <span class="event-date"><b>12</b>AUG</span>
+                        <div>
+                            <p class="event-category">Meeting</p>
+                            <h3>Parent-Teacher Meeting</h3>
+                            <p>2:00 PM · Classrooms</p>
+                            <button class="event-button" type="button" data-event="meeting">View Details</button>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <span class="event-date"><b>25</b>AUG</span>
+                        <div>
+                            <p class="event-category">Entertainment</p>
+                            <h3>School Concert</h3>
+                            <p>5:30 PM · Main Auditorium</p>
+                            <button class="event-button" type="button" data-event="concert">View Details</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="registration">
+            <div class="container form-layout">
+                <div class="form-intro">
+                    <p class="section-label">Admissions</p>
+                    <h2>Student Registration</h2>
+                    <p>
+                        Complete this demonstration form to register a new student.
+                        The form is not connected to a real school database.
+                    </p>
+
+                    <img src="ananda-logo.png" alt="Ananda College crest">
+                </div>
+
+                <div class="form-card">
+                    <div class="success-message" id="registration-success" hidden>
+                        Registration submitted successfully for demonstration purposes.
+                    </div>
+
+                    <form id="registration-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label for="student-name">Student Full Name *</label>
+                                <input type="text" id="student-name">
+                                <small class="error" id="student-name-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-dob">Date of Birth *</label>
+                                <input type="date" id="student-dob">
+                                <small class="error" id="student-dob-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-gender">Gender *</label>
+                                <select id="student-gender" disabled aria-describedby="student-gender-note">
+                                    <option value="Male" selected>Male</option>
+                                </select>
+                                <small class="field-note" id="student-gender-note">Ananda College is a boys' school.</small>
+                                <small class="error" id="student-gender-error"></small>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="guardian-name">Parent or Guardian Name *</label>
+                                <input type="text" id="guardian-name">
+                                <small class="error" id="guardian-name-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardian-email">Guardian Email *</label>
+                                <input type="email" id="guardian-email">
+                                <small class="error" id="guardian-email-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardian-phone">Guardian Phone *</label>
+                                <input type="tel" id="guardian-phone" placeholder="+94 77 123 4567">
+                                <small class="error" id="guardian-phone-error"></small>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="student-address">Home Address *</label>
+                                <textarea id="student-address" rows="3"></textarea>
+                                <small class="error" id="student-address-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-grade">Grade Applying For *</label>
+                                <select id="student-grade">
+                                    <option value="">Select Grade</option>
+                                    <option>Grade 6</option>
+                                    <option>Grade 7</option>
+                                    <option>Grade 8</option>
+                                    <option>Grade 9</option>
+                                    <option>Grade 10</option>
+                                    <option>Grade 11</option>
+                                </select>
+                                <small class="error" id="student-grade-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="previous-school">Previous School</label>
+                                <input type="text" id="previous-school">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emergency-name">Emergency Contact Name *</label>
+                                <input type="text" id="emergency-name">
+                                <small class="error" id="emergency-name-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emergency-phone">Emergency Contact Number *</label>
+                                <input type="tel" id="emergency-phone">
+                                <small class="error" id="emergency-phone-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="activity">Preferred Activity</label>
+                                <select id="activity">
+                                    <option>Cricket</option>
+                                    <option>Football</option>
+                                    <option>Swimming</option>
+                                    <option>Music</option>
+                                    <option>Drama</option>
+                                    <option>Debating</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="medical-notes">Medical Notes</label>
+                                <textarea id="medical-notes" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group full">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="terms">
+                                    <span>I confirm that the information entered is correct. *</span>
+                                </label>
+                                <small class="error" id="terms-error"></small>
+                            </div>
+                        </div>
+
+                        <button class="button primary-button full-button" type="submit">
+                            Submit Registration
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="section-heading light-heading">
+                    <p class="section-label">Get in Touch</p>
+                    <h2>Contact Information</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-details">
+                        <article>
+                            <span>📍</span>
+                            <div>
+                                <h3>Address</h3>
+                                <p>Ananda College, Colombo 10, Sri Lanka</p>
+                            </div>
+                        </article>
+
+                        <article>
+                            <span>☎</span>
+                            <div>
+                                <h3>Telephone</h3>
+                                <p>+94 11 269 5503</p>
+                            </div>
+                        </article>
+
+                        <article>
+                            <span>✉</span>
+                            <div>
+                                <h3>Email</h3>
+                                <p>info@anandacollege.edu.lk</p>
+                            </div>
+                        </article>
+
+                        <article>
+                            <span>🕒</span>
+                            <div>
+                                <h3>Office Hours</h3>
+                                <p>Monday to Friday, 7:30 AM to 4:00 PM</p>
+                            </div>
+                        </article>
+
+                        <div class="map-placeholder">
+                            <strong>Ananda College</strong>
+                            <span>Colombo 10, Sri Lanka</span>
+                            <small>Map Placeholder</small>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card">
+                        <div class="success-message" id="contact-success" hidden>
+                            Your message was sent successfully for demonstration purposes.
+                        </div>
+
+                        <form id="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="contact-name">Name *</label>
+                                <input type="text" id="contact-name">
+                                <small class="error" id="contact-name-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-email">Email *</label>
+                                <input type="email" id="contact-email">
+                                <small class="error" id="contact-email-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-subject">Subject *</label>
+                                <input type="text" id="contact-subject">
+                                <small class="error" id="contact-subject-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-message">Message *</label>
+                                <textarea id="contact-message" rows="5"></textarea>
+                                <small class="error" id="contact-message-error"></small>
+                            </div>
+
+                            <button class="button gold-button full-button" type="submit">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="ananda-logo.png" alt="Ananda College crest">
+                <div>
+                    <h2>Ananda College</h2>
+                    <p>Colombo 10, Sri Lanka</p>
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#announcements">Announcements</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#registration">Registration</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Colombo 10, Sri Lanka</p>
+                <p>Monday–Friday</p>
+                <p>7:30 AM–4:00 PM</p>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; <span id="current-year"></span> Ananda College School Portal.</p>
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Close event details">×</button>
+            <p class="section-label" id="modal-category"></p>
+            <h2 id="modal-title"></h2>
+            <p id="modal-date"></p>
+            <p id="modal-location"></p>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>
+        ↑
+    </button>
+</body>
+</html>
